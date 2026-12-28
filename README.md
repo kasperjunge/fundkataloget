@@ -1,4 +1,6 @@
-# FOF-annotering
+# Fundkataloget
+
+*På vej mod et åbent forskningsdatasæt over Danmarks arkæologiske fund og undersøgelser.*
 
 **Hvad kunne vi opdage om Danmarks fortid, hvis vi kunne læse alle de arkæologiske beskrivelser på én gang?**
 
@@ -10,7 +12,7 @@ For at undersøge det har vi brug for at vide, hvor arkæologerne gravede, hvor 
 
 Vores udtræk af Fund og Fortidsminder fra december 2026 rummer omkring 242.000 lokaliteter og 735.000 registrerede begivenheder. I friteksterne kan en enkelt sætning fortælle, hvilken del af et hus der blev dateret, eller hvorfor en arkæolog senere forkastede en tidligere tolkning.
 
-Vi vil bruge sprogmodeller til at gøre de oplysninger søgbare på tværs af landet. Målet er et åbent datasæt, hvor forskere kan følge hver oplysning tilbage til den præcise formulering i kilden, se forbeholdene og efterprøve tolkningen.
+Med Fundkataloget vil vi bruge sprogmodeller til at gøre de oplysninger søgbare på tværs af landet. Målet er et åbent datasæt, hvor forskere kan følge hver oplysning tilbage til den præcise formulering i kilden, se forbeholdene og efterprøve tolkningen.
 
 En forsker skal kunne nøjes med at vise direkte daterede huse på kortet og lægge de undersøgte arealer ovenpå. Holder forskellen mellem de to ådale stadig?
 

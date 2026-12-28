@@ -9,3 +9,5 @@ __pycache__/
 *.gpkg
 *.tsv
 .env*
+!eksempler/katalog/input.jsonl
+!eksempler/katalog/svar.jsonl

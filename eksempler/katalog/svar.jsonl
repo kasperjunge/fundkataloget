@@ -1,0 +1,8 @@
+["01",[["anlaeg","gruben"],["genstand","skår",{"antal":"to"}]],[["kontekst",2,1,{"placering":"I gruben"}]],[]]
+["02",[["genstand","skår",{"antal":"Tre"}],["anlaeg","gruben"]],[["kontekst",1,2,{"placering":"uden for gruben"}]],[]]
+["03",[["genstand","skår"],["anlaeg","gruben"]],[["kontekst",1,2,{"placering":"fra gruben","forbehold":"muligvis"}]],[]]
+["04",[["metode","fladeafdækning",{"indsats":"800 m²"}],["anlaeg","stolpehuller"]],[["undersoeger",1,2,{"udfald":"paavist"}]],[]]
+["05",[["metode","fladeafdækning",{"indsats":"600 m²"}],["anlaeg","stolpehuller"]],[["undersoeger",1,2,{"udfald":"ikke_paavist"}]],[]]
+["06",[["statusudsagn","Ingen fund",{"statusart":"negativ"}]],[],[]]
+["07",[["anlaeg","Huset",{"datering":"yngre bronzealder"}]],[],[]]
+["08",[["anlaeg","huset"],["genstand","bronzenål",{"datering":"yngre bronzealder"}]],[["kontekst",2,1,{"placering":"I huset"}]],[]]

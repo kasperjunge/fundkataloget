@@ -23,6 +23,20 @@ class Metrics(unittest.TestCase):
         self.assertIn("modsat retning", lines[2])
         self.assertIn("1.000", list(compare(self.a, self.a))[1])
 
+    def test_catalog_examples(self):
+        folder = demo / "katalog"
+        texts = load(folder / "input.jsonl")
+        answers = load(folder / "svar.jsonl", texts)
+        readme = (root / "README.md").read_text(encoding="utf-8")
+        self.assertEqual(len(answers), 8)
+        for key, text in texts.items():
+            self.assertIn(f"| {key} | {text} |", readme)
+        self.assertEqual(answers["03"][2][0][3]["forbehold"], "muligvis")
+        self.assertEqual(answers["05"][2][0][3]["udfald"], "ikke_paavist")
+        self.assertEqual(answers["06"][2], [])
+        self.assertEqual(answers["08"][1][0], ["anlaeg", "huset"])
+        self.assertEqual(answers["08"][1][1][2]["datering"], "yngre bronzealder")
+
     def test_repeated_quote(self):
         record = ["d", [["anlaeg", "høj"], ["anlaeg", "høj", {}, 2]], [], []]
         texts = {"d": "En høj ved en høj."}

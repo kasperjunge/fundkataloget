@@ -1,4 +1,4 @@
-# Hvad måler vi?
+# Hvad måler værktøjet?
 
 I Fund og Fortidsminder kan samme beskrivelse rumme en observation, en tidligere tolkning og en senere revurdering. Kodebogen bevarer forbindelsen fra en påstand til de ord, den bygger på. Det gør det muligt at undersøge, om to læsere har tillagt det samme fund den samme egenskab.
 
@@ -13,7 +13,7 @@ I Fund og Fortidsminder kan samme beskrivelse rumme en observation, en tidligere
 
 ## Fra enighed til faglig kontrol
 
-I det oprindelige forsøg brugte vi samme sprogmodel i adskilte samtaler. Det undersøger, hvor stabilt modellen anvender kodebogen. Det medfølgende eksempel viser beregningen med en bevidst fejl. Det er ikke en måling af modellen.
+I det oprindelige forsøg læste den samme sprogmodel hver tekst i to adskilte samtaler. Formålet var at undersøge, hvor stabilt modellen anvender kodebogen. Det medfølgende eksempel viser beregningen med en bevidst fejl. Det er ikke en måling af modellen.
 
 Ved en ny undersøgelse bør man fastlåse kodebog og måleregler før kodning. Hold tilfældigt udvalgte tekster adskilt fra målrettede og særligt vanskelige tilfælde. Kør værktøjet på hver gruppe for sig. Gem begge oprindelige svar og gentag en del af læsningerne uden adgang til tidligere svar.
 

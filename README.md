@@ -1,17 +1,33 @@
 # FOF-annotering
 
-**Kan to læsere finde de samme fund og alligevel være uenige om, hvor de lå?**
+**Hvad kunne vi opdage om Danmarks fortid, hvis vi kunne læse alle de arkæologiske beskrivelser på én gang?**
+
+Forestil dig et kort over bronzealderens bopladser. Langs én å ligger de tæt. I den næste ådal er der næsten tomt. Boede der færre mennesker i den anden ådal, eller har vi bare ledt mindre dér?
+
+For at undersøge det har vi brug for at vide, hvor arkæologerne gravede, hvor store arealer de undersøgte, og hvad de ledte efter. Også dér, hvor de ingenting fandt.
+
+## Fra fritekst til et åbent forskningsdatasæt
+
+Vores udtræk af Fund og Fortidsminder fra december 2026 rummer omkring 242.000 lokaliteter og 735.000 registrerede begivenheder. I friteksterne kan en enkelt sætning fortælle, hvilken del af et hus der blev dateret, eller hvorfor en arkæolog senere forkastede en tidligere tolkning.
+
+Vi vil bruge sprogmodeller til at gøre de oplysninger søgbare på tværs af landet. Målet er et åbent datasæt, hvor forskere kan følge hver oplysning tilbage til den præcise formulering i kilden, se forbeholdene og efterprøve tolkningen.
+
+En forsker skal kunne nøjes med at vise direkte daterede huse på kortet og lægge de undersøgte arealer ovenpå. Holder forskellen mellem de to ådale stadig?
+
+## Første skridt er at få sammenhængen med
+
+Vi har udgivet [kodebog v15](KODEBOG.md) og et Python-værktøj, der måler, hvor enige to læsere er om en tekst. Det giver os en måde at teste, hvor stabilt en sprogmodel læser arkæologiske beskrivelser. Det landsdækkende datasæt er endnu ikke udgivet.
+
+Her er et konstrueret eksempel.
 
 > I gruben fandtes to skår.
 
-Begge læsere markerer *gruben* og *skår*. Den ene placerer skårene i gruben. Den anden vender pilen om.
+Begge læsere finder *gruben* og *skår*. I læsning B har vi med vilje vendt pilen om. En søgning efter skår fundet i gruber ville derfor overse fundet i B.
 
 | Læsning | Hvad ligger hvor? | Omtaler | Relation |
 | --- | --- | --- | --- |
 | [A](eksempler/A.jsonl) | skår → gruben | 2 | `kontekst(2, 1)` |
 | [B](eksempler/B.jsonl) | gruben → skår | 2 | `kontekst(1, 2)` |
-
-FOF-annotering er en dansk kodebog og et værktøj til at sammenligne to læsninger af arkæologiske tekster. Metoden er udviklet til Fund og Fortidsminder. Eksemplet er konstrueret, og fejlen i B er bevidst.
 
 ## Prøv selv
 
@@ -38,6 +54,6 @@ Skift `"kontekst",1,2` til `"kontekst",2,1` i [B.jsonl](eksempler/B.jsonl), og k
 3. Lad to læsere annotere hver tekst uafhængigt. Gem ét svar pr. id i henholdsvis `A.jsonl` og `B.jsonl`. Brug UTF-8 i alle tre filer.
 4. Kør `python3 score.py ../min-proeve` med stien til din mappe. Undersøg uenighederne i teksten, før du ændrer kodebogen.
 
-Værktøjet sammenligner allerede skrevne svar. To læsere kan overse det samme fund. [Metoden](METODE.md) beskriver, hvad tallene siger om enighed, og hvordan man kan efterprøve dem fagligt.
+Værktøjet sammenligner allerede skrevne svar. To læsere kan overse det samme fund. [Metoden](METODE.md) beskriver, hvad tallene siger om enighed, og hvordan arkæologer kan efterprøve resultaterne.
 
 [MIT-licens](LICENSE) · Kildetekster, stednøgler og originale annotationer fra projektet er udeladt. Brug konstruerede eksempler i fejlrapporter.

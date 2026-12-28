@@ -1,0 +1,11 @@
+__pycache__/
+.venv/
+.ruff_cache/
+.DS_Store
+*.jsonl
+!eksempler/input.jsonl
+!eksempler/A.jsonl
+!eksempler/B.jsonl
+*.gpkg
+*.tsv
+.env*

@@ -1,0 +1,360 @@
+purpose: >
+  Find tilbagevendende oplysninger i arkæologiske tekster, som kan bruges til at
+  undersøge fortiden, levnenes bevaring og hvordan arkæologisk viden bliver til.
+  Prioritér skel, der gør det muligt at sammenligne fund på tværs af lokaliteter,
+  perioder og undersøgelser.
+mention_types:
+  - id: levn
+    definition: 'Fysisk spor eller gruppe af spor (brug denne overtype til fx trækul, prøver og ubestemt træ), også eftersøgte og tabte. Brug den mest specifikke type. Markér gentagne navneord hver for sig, men ikke pronominer eller rene stedangivelser. Medtag dog en selvstændig elliptisk omtale, hvor læseren må underforstå det udeladte navneord. En afvist type er en tolkning på det omtalte levn.'
+    not_when: 'Moderne undersøgelsesudstyr og søgegrøfter hører til metode.'
+    attributes:
+      - id: omgivelser
+        definition: 'Beskrivelse af terræn, arealanvendelse og vegetation omkring eller på levnet på observationstidspunktet.'
+        not_when: 'Ingen stednavne alene. Brug kontekst til placering i andre levn.'
+        answer: text
+        min: 0
+        max: unlimited
+      - id: tolkning
+        definition: 'Eksplicit forbehold eller alternativ ved bestemmelsen af selve levnet. Gem ordlyden, også når en bestemt tolkning afvises.'
+        not_when: 'Forbehold om relationer eller tid følger henholdsvis kontekst og datering.'
+        answer: text
+        min: 0
+        max: unlimited
+      - id: antal
+        definition: 'Kildens antal inkl. omtrentlige og kvalitative udtryk. Ingen automatisk 1 for ubestemt artikel. Gentag ikke oplysninger ved senere omtale.'
+        answer: text
+        min: 0
+      - id: materiale
+        definition: 'Eksplicit materiale, også i sammensætninger. Gæt ikke ud fra genstandstypen.'
+        answer: text
+        min: 0
+        max: unlimited
+      - id: maal
+        definition: 'Dimension, orientering eller udbredelse med enhed og forbehold. Bevar hvad målet gælder.'
+        answer: text
+        min: 0
+        max: unlimited
+      - id: datering
+        definition: 'Datering som kilden knytter til denne omtale. Bevar alternativer, metode og enheder. Del ikke en fælles datering ud på andre spor uden belæg.'
+        answer: text
+        min: 0
+        max: unlimited
+      - id: bevaring
+        definition: 'Hvad siger kilden eksplicit om bevaret fysisk substans?'
+        min: 0
+        categories:
+          - id: bevaret
+            definition: 'Noget er bevaret, omfang eventuelt ukendt.'
+          - id: tabt
+            definition: 'Udtrykkeligt intet tilbage af den omtalte del.'
+            not_when: 'Manglende påvisning ved en undersøgelse er et resultat, ikke dokumentation for tab.'
+  - id: anlaeg
+    parent: levn
+    definition: 'Stedfast konstruktion, lag, del eller spor, også når funktionen er usikker.'
+    not_when: 'Brug genstand for løsøre.'
+  - id: genstand
+    parent: levn
+    definition: 'Løs genstand, redskab eller fragment, også grupper.'
+    not_when: 'En fast konstruktionsdel er anlæg.'
+  - id: fundhistorik
+    definition: 'Hvad skete der med materialet eller registreringen efter fundet? Markér hvert udtrykkeligt udsagn med forbehold og tidsangivelse. Bevar fælles oplysninger samlet. Udsagnet gælder kildens tidspunkt.'
+    not_when: 'Ingen slutning fra et museumsnummer, en finder, en litteraturhenvisning eller et fundsted alene. Udelad tavshed og generelle meldinger om manglende data.'
+    attributes:
+      - id: led
+        definition: 'Hvilket led i fundets historie er dokumenteret?'
+        not_when: 'Skeln mellem registrering af oplysninger og fysisk håndtering af materiale.'
+        categories:
+          - id: ejer
+            definition: 'Udtrykkeligt ejerskab.'
+            not_when: 'Opbevaring alene dokumenterer ikke ejerskab.'
+          - id: samling
+            definition: 'Angivet opbevaring eller samlingstilhørsforhold.'
+            not_when: 'Ingen antagelse om nuværende placering, adgang eller ejerskab.'
+          - id: overdragelse
+            definition: 'Udtrykkeligt beskrevet aflevering, indsendelse eller modtagelse af fysisk fundmateriale.'
+            not_when: 'Udelad indsendelse af analyseprøver, planer og modtagelse af en anmeldelse.'
+          - id: danefae_vurdering
+            definition: 'Udtrykkeligt formål om danefævurdering eller igangværende behandling. Markér også overdragelse særskilt, hvis kilden beskriver den. Knyt begge til det berørte materiale.'
+            not_when: 'Ingen antagelse om indsendelse, afgørelse eller nuværende placering. En afgørelse alene giver ikke en ekstra markering af formålet.'
+          - id: danefae_ja
+            definition: 'Kilden angiver udtrykkeligt danefæstatus. Knyt udsagnet til præcis den genstand eller gruppe det gælder. Bevar en fælles afgørelse samlet.'
+            not_when: 'Hverken journalnummer, museumsnummer, begivenhedstype, dusør eller indsendelse er tilstrækkelig. Ingen afgørelse ved en betingelse.'
+          - id: danefae_nej
+            definition: 'Kilden siger udtrykkeligt at materialet ikke er eller ikke erklæres for danefæ. Bevar begrundelsen, hvis oplyst.'
+            not_when: 'Tavshed, returnering, negation af en anden egenskab og betingede udsagn om en mulig negativ afgørelse er ikke afslag.'
+          - id: bortkomst
+            definition: 'Fund bortkommet eller ikke længere til at finde efter optagelse.'
+            not_when: 'Fysisk ødelæggelse er bevaring. Manglende genfund i felten er ikke bortkomst fra en samling.'
+          - id: anmeldelse
+            definition: 'Udtrykkelig anmeldelse eller indberetning af fundet.'
+            not_when: 'En registrators navn alene er ikke en anmeldelse.'
+          - id: registerhul
+            definition: 'Kilden siger udtrykkeligt at fund eller lokalitet mangler i et register eller afventer registrering.'
+            not_when: 'Fravær på et kort eller en plan er ikke i sig selv manglende registrering.'
+  - id: stedudsagn
+    definition: 'Udsagn om kortplacering, afgrænsning eller synlighed på lokalitetsniveau. Ved skiftende eller problematisk proveniens markeres hvert led særskilt med sted og tidspunkt, også ved mulig flytning. Bevar afstand, retning og forbehold i citatet.'
+    not_when: 'Brug maal ved dimensioner på selve levnet og omgivelser ved vegetation på et navngivet levn.'
+    attributes:
+      - id: stedtema
+        definition: 'Hvilken geografisk egenskab kan undersøges?'
+        categories:
+          - id: position
+            definition: 'Usikker eller korrigeret kortplacering.'
+          - id: identitet
+            definition: 'Mulig overlapning med en anden registrering eller uklar adskillelse.'
+          - id: spredning
+            definition: 'Rumlig fordeling eller fælles udbredelse af flere fund.'
+          - id: fundsted
+            definition: 'Hvor genstanden blev fundet i en beskrivelse af skiftende eller usikker placering.'
+            not_when: 'Ingen antagelse om oprindeligt brugssted. Almindelig fundkontekst uden placeringsproblem følger levnet.'
+          - id: tidligere_sted
+            definition: 'Tidligere placering eller herkomst med angivne forbehold ved skift af sted.'
+            not_when: 'Brug fundsted ved udtrykkelig fundhandling.'
+          - id: senere_sted
+            definition: 'Senere fysisk placering, også nyt opstillingssted eller placering på skrivetidspunktet.'
+            not_when: 'Udelad kortrettelser, rene samlingsangivelser, planlagt flytning og forskydning inden for et anlæg.'
+          - id: tilbagefoert
+            definition: 'Kilden angiver en fysisk tilbageflytning til tidligere plads.'
+            not_when: 'Tilbageføring af en afmærkning på et kort er position.'
+          - id: oprindelighed
+            definition: 'Kilden vurderer om materialet ligger på sin oprindelige plads, også ved tvivl.'
+            not_when: 'Ingen slutning om materialets historie ud fra usikre koordinater alene.'
+          - id: lokalmiljoe
+            definition: 'Synlighed, terræn eller vegetation uden eksplicit omtalt levn.'
+  - id: indgreb
+    definition: 'Beskrivelse af en aktivitet, som ændrer eller beskytter et levn eller dets fundmiljø. Markér hele udsagnet, også ved forslag.'
+    not_when: 'En undersøgelsesmetode alene er metode. En tilstand uden beskrevet aktivitet hører til levnet.'
+    attributes:
+      - id: fase
+        definition: 'Hvad dokumenterer teksten om indgrebets gennemførelse?'
+        categories:
+          - id: udfoert
+            definition: 'Kilden beskriver en udført handling.'
+          - id: foreslaaet
+            definition: 'Kun mulighed, anbefaling, plan eller aftale.'
+  - id: arealplan
+    definition: 'Areal søgt eller planlagt til undersøgelse med angivet størrelse, udtrykkelig indstilling til feltarbejde, fravalg af undersøgelse eller frigivelse efter arkæologisk behandling. Medtag indstillinger, fravalg og frigivelse også uden arealtal. Bevar handling, areal, betingelse og negation. Markér særskilte afgørelser hver for sig.'
+    not_when: 'Faktisk undersøgte arealer hører til indsats på metode. Et helt projektområde er ikke nødvendigvis en plan for feltarbejdet.'
+    attributes:
+      - id: arealstatus
+        definition: 'Hvilken beslutning eller mulighed beskrives for dette areal?'
+        not_when: 'Ingen slutning om fundtomhed, ødelæggelse eller senere byggeri.'
+        categories:
+          - id: undersoegelsesplan
+            definition: 'Areal søgt eller indstillet til undersøgelse.'
+            not_when: 'Ikke en opgørelse af udført feltarbejde.'
+          - id: frigivet
+            definition: 'Kilden meddeler at et område er frigivet.'
+            not_when: 'En anbefaling eller mulighed alene er utilstrækkelig.'
+          - id: ikke_indstillet
+            definition: 'En undersøgelse vurderes unødvendig eller indstilles udtrykkeligt ikke. Angiv hvilket trin det gælder i citatet.'
+            not_when: 'Ingen automatisk frigivelse. Tavshed om næste trin er utilstrækkelig.'
+          - id: ikke_frigivet
+            definition: 'Arealet er udtrykkeligt ikke frigivet.'
+            not_when: 'Et vilkår før mulig frigivelse eller en indstilling til undersøgelse alene er utilstrækkelig.'
+          - id: mulig_frigivelse
+            definition: 'Mulig, anbefalet eller betinget frigivelse. Bevar betingelsen og modalverbet.'
+            not_when: 'Brug frigivet ved udtrykkelig gennemført frigivelse.'
+  - id: revurdering
+    name: Efterprøvning
+    definition: 'Kilden tager udtrykkeligt stilling til en foreliggende vurdering eller angiver, at et konkret spørgsmål forbliver uafgjort efter undersøgelse. Markér det præcise udsagn med begrundelse, hvor muligt. Adskil forskellige spørgsmål.'
+    not_when: 'Ingen markering ved tavshed, gentaget ordlyd, et ubestemt fund eller en enkelt forsigtig tolkning. Forskelle mellem dokumenter hører til forløbsoversigten, medmindre kilden selv drager sammenligningen.'
+    attributes:
+      - id: vurderingsudfald
+        definition: 'Hvordan beskriver kilden vurderingen efter undersøgelsen?'
+        categories:
+          - id: aendret
+            definition: 'En tidligere bestemmelse erstattes, afvises eller præciseres udtrykkeligt.'
+            not_when: 'En ny detalje i en anden post er ikke alene en udtrykkelig ændring.'
+          - id: fastholdt
+            definition: 'Kilden angiver udtrykkeligt at vurderingen står ved magt efter nye oplysninger.'
+            not_when: 'Hvis kilden udtrykkeligt angiver positiv støtte, brug bekraeftet.'
+          - id: bekraeftet
+            definition: 'Kilden angiver, at undersøgelsen støtter en tidligere oplysning eller hypotese. Bevar graden af støtte.'
+            not_when: 'En bekræftet observation smitter ikke af på en afledt hypotese.'
+          - id: uafgjort
+            definition: 'Kilden beskriver et bestemt spørgsmål som uafklaret efter vurdering.'
+            not_when: 'Fravær af resultat er ikke et uafgjort spørgsmål. Annotatørens egen tvivl markeres med unsure.'
+      - id: tidligere
+        definition: 'Tidligere vurdering, hvis den er oplyst i teksten. Ved manglende indhold bruges [].'
+        answer: text
+        min: 0
+      - id: senere
+        definition: 'Hvad konkluderes eller forbliver uafgjort? Bevar forbehold og begræns svaret til netop det afprøvede udsagn.'
+        answer: text
+  - id: fasetal
+    definition: 'Oplyst antal byggefaser med forbehold, fx en nedre grænse.'
+    not_when: 'Antal huse er antal på levnet. Antal udgravningsetaper er ikke byggefaser.'
+  - id: statusudsagn
+    definition: 'Kort selvstændig melding om tab, tilstand eller resultat, hvor mål, metode eller omfang ikke fremgår fuldt. Bevar kildens ord.'
+    not_when: 'Brug undersoeger for negative resultater med kendt metode og mål. Tillæg aldrig sløjfet betydningen totalt tab af underjordiske spor.'
+    attributes:
+      - id: statusart
+        definition: 'Hvad handler meldingen om?'
+        categories:
+          - id: tilstand
+            definition: 'Tilstand eller tab uden sikker afgrænsning af de tabte dele.'
+          - id: negativ
+            definition: 'Kilden melder ingen fund uden præcist undersøgelsesmål eller metode.'
+  - id: metode
+    definition: 'Navngivet undersøgelse, observationskilde eller analyseteknik. En samlet liste over billedkilder kan markeres under ét. Markér også gentagelser. Brug én omtale for et sammenhængende metodeudtryk.'
+    not_when: 'Et generisk udsagn om at noget fandtes er ikke en metode.'
+    attributes:
+      - id: indsats
+        definition: 'Faktisk undersøgt areal, dækningsgrad eller anden oplyst indsats med enhed og forbehold.'
+        answer: text
+        min: 0
+        max: unlimited
+  - id: praksis
+    definition: 'Kildens udsagn om en fortidig aktivitet, funktion eller social rolle på stedet. Markér handlingen med forbehold. Ved sammensatte anlægsnavne markeres kun den funktionsbærende del. Ved flere aktiviteter markeres hver for sig, men uafgjorte alternativer holdes samlet.'
+    not_when: 'Ingen slutning alene fra redskab, materiale, datering, morfologi eller genstandsnavn. Udelad fundomstændigheder, administrative navne og moderne indgreb. Grav, boplads, gård, hus og grube er i sig selv kun anlæg. Medtag eksplicit formål som beboelse, produktion eller status.'
+    attributes:
+      - id: omraade
+        definition: 'Aktivitetens domæne. Vælg efter kildens ord. Flere værdier kun ved alternativer på tværs af domæner.'
+        max: unlimited
+        categories:
+          - id: fremstilling
+            definition: 'Udgangspunkt i råstof, bearbejdning eller fremstilling af ting, fx metal eller flint.'
+          - id: foede
+            definition: 'Dyrkning, dyrehold, fangst, forråd og tilberedning af føde.'
+            not_when: 'Brændt korn alene giver ikke belæg for madlavning.'
+          - id: udveksling
+            definition: 'Handel, bytte eller anden udtrykkeligt beskrevet udveksling.'
+          - id: bolig
+            definition: 'Beboelse eller brug af bygning som bolig.'
+          - id: ritual
+            definition: 'Udtrykkeligt angivet rituel aktivitet, herunder ofring.'
+          - id: militaer
+            definition: 'Udtrykkelig militær funktion, forsvar, opstilling af våben eller krigshandling. Bevar ophør og forbehold i citatet. Brug navngivet_funktion ved en ren anlægsbetegnelse og foreslaaet_praksis ved mulig anvendelse.'
+            not_when: 'Ingen slutning fra et løst våben, en myndighed, militæret som udgraver eller skadesvolder, eller et stednavn alene. Nedlæggelse er ikke belæg for kamp.'
+          - id: social_rolle
+            definition: 'Kilden knytter en social position eller organiseringsform til stedet.'
+            not_when: 'Store huse eller kostbare genstande er ikke alene belæg for en elite.'
+      - id: udsagnsform
+        definition: 'Hvordan fremsætter kilden udsagnet? Gælder kun den markerede aktivitet, aldrig annotatorens vurdering af sandhed.'
+        categories:
+          - id: ikke_fundet
+            definition: 'Aktiviteten eller det navngivne anlæg er udtrykkeligt eftersøgt eller omtalt uden at være påvist. Har forrang for navngivet_funktion.'
+          - id: angivet
+            definition: 'Kilden beskriver en aktivitet eller funktion uden markeret forbehold.'
+          - id: foreslaaet_praksis
+            definition: 'Kilden fremsætter en mulig eller sandsynlig forklaring, også med spørgsmålstegn.'
+          - id: alternativ
+            definition: 'Flere konkurrerende forklaringer står åbne. Bevar dem i én omtale og tæl ikke hver som påvist.'
+          - id: potentiale
+            definition: 'Forventning om hvad man kan finde uden en rapporteret observation af aktiviteten.'
+          - id: navngivet_funktion
+            definition: 'Funktion eller social rolle udtrykt alene i anlægsnavnet. Registrér ikke som observeret brug.'
+      - id: stedgrundlag
+        definition: 'Hvilket stedbundet belæg beskrives for netop dette udsagn? Vælg [] når teksten ikke angiver en af disse forbindelser. Registrér modstridende observationer hver for sig.'
+        min: 0
+        categories:
+          - id: stedfast
+            definition: 'Kilden knytter funktionen til et bestemt anlæg, lag eller en prøve fra det. Også usikre tolkninger. Brug altid udsagnsform og forbehold sammen med denne værdi.'
+            not_when: 'En fundposition for løse genstande er utilstrækkelig. Et udsmidslag med affald er ikke i sig selv et værksted.'
+          - id: flyttet
+            definition: 'Teksten angiver flytning eller sekundær deponering af materialet, eventuelt som formodning. Den oprindelige placering må ikke udledes heraf.'
+          - id: ingen_lokale_spor
+            definition: 'Kilden siger udtrykkeligt, at spor af den pågældende funktion eller anlægstype ikke blev påvist. Må aldrig tælle positivt.'
+            not_when: 'Manglende omtale giver ingen negativ observation. Afgræns til det konkrete mål, fx ovne.'
+      - id: forbehold_praksis
+        definition: 'Kildens forbehold eller alternative forklaringer, også når de står uden for den markerede passage.'
+        answer: text
+        min: 0
+      - id: rytme
+        definition: 'Udtrykkeligt angivet sæson eller gentagelsesmønster for aktiviteten.'
+        answer: text
+        min: 0
+relation_types:
+  - id: relativ_tid
+    definition: 'Kilden sammenligner to levn eller handlinger knyttet til dem i tid. Fra det tidligere til det senere, ved samtidighed, afvist samtidighed eller åbent spørgsmål fra første til anden omtale. Brug de nærmeste udtrykkelige omtaler. Bevar handlingen i citatet, fx nedrivning frem for opførelse.'
+    not_when: 'Ingen slutning alene fra placering, gennemskæring, overlejring, perioder, fælles lokalitet eller undersøgelsestid. Brug kontekst til fysisk kontakt og datering til kalendergrænser. Opfind ikke et manglende mål.'
+    from: [levn]
+    to: [levn]
+    attributes:
+      - id: tidsforhold
+        definition: 'Hvilken tidslig sammenhæng angiver kilden?'
+        not_when: 'Uafklaret tidsafstand udelukker ikke en kendt rækkefølge.'
+        categories:
+          - id: foer
+            definition: 'Første led er ældre eller skete før andet led. Vend retningen ved yngre end. Omfatter også erstatning.'
+            not_when: 'Under betyder ikke i sig selv tidligere.'
+          - id: samtidig
+            definition: 'Kilden angiver samtidighed eller samme fase. Det indebærer ikke samme start- og slutår.'
+            not_when: 'To ens periodedateringer er utilstrækkelige.'
+          - id: ikke_samtidig
+            definition: 'Kilden udelukker samtidighed uden at angive rækkefølgen. Brug omtalerne i tekstorden.'
+            not_when: 'Brug foer hvis kilden identificerer det tidligste led. Uafgjort samtidighed er ikke en afvisning.'
+          - id: tidsforhold_aabent
+            definition: 'Kilden lader udtrykkeligt forholdet mellem de to led stå åbent. Brug omtalerne i tekstorden.'
+            not_when: 'Brug samtidig med forbehold ved foreslået samtidighed. Uvis varighed alene ændrer ikke en kendt rækkefølge.'
+      - id: tidsudsagn
+        definition: 'Kopiér udsagnet med tidsord, handling og eventuelle forbehold.'
+        not_when: 'Ingen beregning af tidsafstand.'
+        answer: text
+      - id: tidsforbehold
+        definition: 'Ord der gør selve forholdet usikkert. Tomt svar betyder ingen udtrykt tvivl i kilden.'
+        not_when: 'Usikkerhed alene om årstal, varighed eller bestemmelse er ikke tvivl om rækkefølgen.'
+        answer: text
+        min: 0
+  - id: knyttet_til
+    definition: 'Fra en aktivitet til det konkrete levn eller den metode som kilden knytter den til. Én relation per grundlag. Bevar forskellen mellem et navngivet anlæg og et selvstændigt belæg.'
+    not_when: 'Undlad forbindelser ud fra almindelig arkæologisk viden eller nærhed i teksten alene.'
+    from: [praksis]
+    to: [levn, metode]
+    attributes:
+      - id: forbindelse
+        definition: 'Hvilken rolle har målet i udsagnet?'
+        categories:
+          - id: spor
+            definition: 'Det materiale eller fysiske spor som kilden tolker.'
+          - id: analyse
+            definition: 'Den undersøgelse der ifølge kilden belyser aktiviteten.'
+          - id: betegnelse
+            definition: 'Anlægget hvis navn udtrykker funktionen eller den sociale rolle.'
+  - id: grundlag
+    definition: 'Fra metoden eller materialet til den efterprøvning, som kilden begrunder med det. Ved modsatrettede resultater bruges det nye grundlag.'
+    not_when: 'En metode nævnt i samme dokument er utilstrækkelig. Angiv ikke alene ud fra tidsrækkefølge.'
+    from: [metode, levn]
+    to: [revurdering]
+  - id: omhandler
+    definition: 'Fra fundhistorik, en revurdering, tilstandsmelding eller et fasetal til det levn udsagnet eksplicit vedrører.'
+    not_when: 'Ved implicit mål i en anden post må der ikke opfindes en omtale.'
+    from: [revurdering, statusudsagn, fasetal, fundhistorik]
+    to: [levn]
+  - id: delmaengde
+    definition: 'Fra en udtrykkeligt udskilt delgruppe til den større gruppe af samme slags. Bevar begge antal. Prøver af et materiale kan indgå som del af det prøvetagne materiale.'
+    not_when: 'Brug kontekst når der er tale om indhold i en anden slags objekt.'
+    from: [levn]
+    to: [levn]
+  - id: kontekst
+    definition: 'Fund eller spor knyttet til en fysisk kontekst. Fra det lokaliserede til referencen, også ved siden af, under eller udenfor. Brug de nærmeste omtaler og kun én relation pr. udsagn.'
+    not_when: 'Samme lokalitet eller afsnit er utilstrækkeligt.'
+    from: [levn]
+    to: [levn]
+    attributes:
+      - id: placering
+        definition: 'Bevar kildens præcise rumlige eller funktionelle tilknytning.'
+        answer: text
+      - id: forbehold
+        definition: 'Kildens egne ord om tvivl ved tilknytningen.'
+        answer: text
+        min: 0
+  - id: undersoeger
+    definition: 'Fra metode til undersøgt materiale, påvist spor eller udtrykkeligt eftersøgt mål med beskrevet udfald. Ved prøvetagning kan relationen forbinde den tilsigtede analyse med prøven. Ved en eksempelliste bruges det overordnede mål.'
+    not_when: 'Brug kun ved en udtrykkelig forbindelse i teksten.'
+    from: [metode]
+    to: [levn]
+    attributes:
+      - id: udfald
+        definition: 'Resultat for netop dette mål ved denne undersøgelse.'
+        categories:
+          - id: paavist
+            definition: 'Sporet eller fundet er konstateret ved undersøgelsen.'
+          - id: ikke_paavist
+            definition: 'Kilden angiver udtrykkeligt negativt resultat for målet.'
+          - id: proeve_udtaget
+            definition: 'Prøve udtaget eller indsendt til bestemt analyse uden rapporteret analyseresultat for prøven.'
+            not_when: 'Brug analyseret ved dokumenteret gennemført analyse. En ren plan er utilstrækkelig.'
+          - id: analyseret
+            definition: 'Allerede kendt materiale er analyseret, fx med C-14.'

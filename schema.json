@@ -1,0 +1,410 @@
+{
+  "levn": {
+    "attrs": {
+      "omgivelser": [
+        0,
+        "unlimited",
+        []
+      ],
+      "tolkning": [
+        0,
+        "unlimited",
+        []
+      ],
+      "antal": [
+        0,
+        1,
+        []
+      ],
+      "materiale": [
+        0,
+        "unlimited",
+        []
+      ],
+      "maal": [
+        0,
+        "unlimited",
+        []
+      ],
+      "datering": [
+        0,
+        "unlimited",
+        []
+      ],
+      "bevaring": [
+        0,
+        1,
+        [
+          "bevaret",
+          "tabt"
+        ]
+      ]
+    }
+  },
+  "anlaeg": {
+    "attrs": {
+      "omgivelser": [
+        0,
+        "unlimited",
+        []
+      ],
+      "tolkning": [
+        0,
+        "unlimited",
+        []
+      ],
+      "antal": [
+        0,
+        1,
+        []
+      ],
+      "materiale": [
+        0,
+        "unlimited",
+        []
+      ],
+      "maal": [
+        0,
+        "unlimited",
+        []
+      ],
+      "datering": [
+        0,
+        "unlimited",
+        []
+      ],
+      "bevaring": [
+        0,
+        1,
+        [
+          "bevaret",
+          "tabt"
+        ]
+      ]
+    }
+  },
+  "genstand": {
+    "attrs": {
+      "omgivelser": [
+        0,
+        "unlimited",
+        []
+      ],
+      "tolkning": [
+        0,
+        "unlimited",
+        []
+      ],
+      "antal": [
+        0,
+        1,
+        []
+      ],
+      "materiale": [
+        0,
+        "unlimited",
+        []
+      ],
+      "maal": [
+        0,
+        "unlimited",
+        []
+      ],
+      "datering": [
+        0,
+        "unlimited",
+        []
+      ],
+      "bevaring": [
+        0,
+        1,
+        [
+          "bevaret",
+          "tabt"
+        ]
+      ]
+    }
+  },
+  "fundhistorik": {
+    "attrs": {
+      "led": [
+        1,
+        1,
+        [
+          "ejer",
+          "samling",
+          "overdragelse",
+          "danefae_vurdering",
+          "danefae_ja",
+          "danefae_nej",
+          "bortkomst",
+          "anmeldelse",
+          "registerhul"
+        ]
+      ]
+    }
+  },
+  "stedudsagn": {
+    "attrs": {
+      "stedtema": [
+        1,
+        1,
+        [
+          "position",
+          "identitet",
+          "spredning",
+          "fundsted",
+          "tidligere_sted",
+          "senere_sted",
+          "tilbagefoert",
+          "oprindelighed",
+          "lokalmiljoe"
+        ]
+      ]
+    }
+  },
+  "indgreb": {
+    "attrs": {
+      "fase": [
+        1,
+        1,
+        [
+          "udfoert",
+          "foreslaaet"
+        ]
+      ]
+    }
+  },
+  "arealplan": {
+    "attrs": {
+      "arealstatus": [
+        1,
+        1,
+        [
+          "undersoegelsesplan",
+          "frigivet",
+          "ikke_indstillet",
+          "ikke_frigivet",
+          "mulig_frigivelse"
+        ]
+      ]
+    }
+  },
+  "revurdering": {
+    "attrs": {
+      "vurderingsudfald": [
+        1,
+        1,
+        [
+          "aendret",
+          "fastholdt",
+          "bekraeftet",
+          "uafgjort"
+        ]
+      ],
+      "tidligere": [
+        0,
+        1,
+        []
+      ],
+      "senere": [
+        1,
+        1,
+        []
+      ]
+    }
+  },
+  "fasetal": {
+    "attrs": {}
+  },
+  "statusudsagn": {
+    "attrs": {
+      "statusart": [
+        1,
+        1,
+        [
+          "tilstand",
+          "negativ"
+        ]
+      ]
+    }
+  },
+  "metode": {
+    "attrs": {
+      "indsats": [
+        0,
+        "unlimited",
+        []
+      ]
+    }
+  },
+  "praksis": {
+    "attrs": {
+      "omraade": [
+        1,
+        "unlimited",
+        [
+          "fremstilling",
+          "foede",
+          "udveksling",
+          "bolig",
+          "ritual",
+          "militaer",
+          "social_rolle"
+        ]
+      ],
+      "udsagnsform": [
+        1,
+        1,
+        [
+          "ikke_fundet",
+          "angivet",
+          "foreslaaet_praksis",
+          "alternativ",
+          "potentiale",
+          "navngivet_funktion"
+        ]
+      ],
+      "stedgrundlag": [
+        0,
+        1,
+        [
+          "stedfast",
+          "flyttet",
+          "ingen_lokale_spor"
+        ]
+      ],
+      "forbehold_praksis": [
+        0,
+        1,
+        []
+      ],
+      "rytme": [
+        0,
+        1,
+        []
+      ]
+    }
+  },
+  "relativ_tid": {
+    "from": [
+      "levn"
+    ],
+    "to": [
+      "levn"
+    ],
+    "attrs": {
+      "tidsforhold": [
+        1,
+        1,
+        [
+          "foer",
+          "samtidig",
+          "ikke_samtidig",
+          "tidsforhold_aabent"
+        ]
+      ],
+      "tidsudsagn": [
+        1,
+        1,
+        []
+      ],
+      "tidsforbehold": [
+        0,
+        1,
+        []
+      ]
+    }
+  },
+  "knyttet_til": {
+    "from": [
+      "praksis"
+    ],
+    "to": [
+      "levn",
+      "metode"
+    ],
+    "attrs": {
+      "forbindelse": [
+        1,
+        1,
+        [
+          "spor",
+          "analyse",
+          "betegnelse"
+        ]
+      ]
+    }
+  },
+  "grundlag": {
+    "from": [
+      "metode",
+      "levn"
+    ],
+    "to": [
+      "revurdering"
+    ],
+    "attrs": {}
+  },
+  "omhandler": {
+    "from": [
+      "revurdering",
+      "statusudsagn",
+      "fasetal",
+      "fundhistorik"
+    ],
+    "to": [
+      "levn"
+    ],
+    "attrs": {}
+  },
+  "delmaengde": {
+    "from": [
+      "levn"
+    ],
+    "to": [
+      "levn"
+    ],
+    "attrs": {}
+  },
+  "kontekst": {
+    "from": [
+      "levn"
+    ],
+    "to": [
+      "levn"
+    ],
+    "attrs": {
+      "placering": [
+        1,
+        1,
+        []
+      ],
+      "forbehold": [
+        0,
+        1,
+        []
+      ]
+    }
+  },
+  "undersoeger": {
+    "from": [
+      "metode"
+    ],
+    "to": [
+      "levn"
+    ],
+    "attrs": {
+      "udfald": [
+        1,
+        1,
+        [
+          "paavist",
+          "ikke_paavist",
+          "proeve_udtaget",
+          "analyseret"
+        ]
+      ]
+    }
+  }
+}
